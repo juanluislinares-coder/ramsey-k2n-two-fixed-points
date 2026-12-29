@@ -1,0 +1,12 @@
+name = "TwoFixedPoints"
+version = "1.0.0"
+defaultTargets = ["TwoFixedPoints"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.1"
+
+[[lean_lib]]
+name = "TwoFixedPoints"
+roots = ["Paridad","Saturacion","Colores","Orbita","Enlace","DosFijos","Limites","Indice"]

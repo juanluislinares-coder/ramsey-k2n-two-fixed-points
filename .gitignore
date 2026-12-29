@@ -1,0 +1,15 @@
+/.lake/
+/build/
+*.olean
+*.olean.*
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+/SHA256SUMS.txt
+.DS_Store
+.env
+.env.*
+*.key
+*.pem

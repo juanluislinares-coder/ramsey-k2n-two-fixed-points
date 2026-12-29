@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Cite el artículo mediante la referencia preferida. Please use the preferred citation for the paper."
+type: software
+repository-code: "https://github.com/juanluislinares-coder/ramsey-k2n-two-fixed-points"
+title: "Dos puntos fijos en coloraciones de Ramsey con dos órbitas abelianas. Anexo en Lean 4"
+version: "1.0.0"
+license: Apache-2.0
+authors:
+  - family-names: "Linares Oyarzún"
+    given-names: "Juan Luis"
+    orcid: "https://orcid.org/0009-0007-6510-8409"
+keywords:
+  - "Ramsey numbers"
+  - "Abelian groups"
+  - "Legendre pairs"
+  - "Two fixed vertices"
+  - "Lean 4"
+preferred-citation:
+  type: generic
+  doi: "10.5281/zenodo.25771658"
+  title: "Dos puntos fijos en coloraciones de Ramsey con dos órbitas abelianas"
+  authors:
+    - family-names: "Linares Oyarzún"
+      given-names: "Juan Luis"
+      orcid: "https://orcid.org/0009-0007-6510-8409"
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0

@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,graphicx,tikz}
+\usepackage[margin=30mm,top=25mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{172942}
+\definecolor{sea}{HTML}{006E6C}
+\definecolor{soft}{HTML}{EDF6F4}
+\definecolor{graytext}{HTML}{455B70}
+\definecolor{brick}{HTML}{AB462C}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\papertitle}{Dos puntos fijos en coloraciones de Ramsey con dos órbitas abelianas}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Juan Luis Linares Oyarzún},pdfkeywords={Ramsey numbers, abelian groups, Legendre pairs, fixed vertices, Lean 4}}
+\setlength{\parindent}{0pt}
+\linespread{1.27}
+\setlength{\parskip}{10pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}GRAFOS BIPARTITOS COMPLETOS}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}Juan Luis Linares Oyarzún}
+\fancyfoot[L]{\sffamily\footnotesize\color{graytext}Dos puntos fijos\quad / \quad 1.0.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!35}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\partitle}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\Large\color{ink}\textcolor{sea}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\done}{\hfill\(\square\)}
+\newenvironment{claim}[1]{\par\medskip\begingroup\color{ink}\hrule height .65pt\smallskip{\sffamily\bfseries\color{sea}#1\par}\nobreak}{\par\smallskip\hrule height .35pt\endgroup\medskip}
+\newcommand{\bref}[3]{\par\hangindent=2.1em\hangafter=1\phantomsection\label{ref:#1}\makebox[2.1em][l]{\textcolor{sea}{[#1]}}#2\enspace\href{#3}{\textsf{\footnotesize Enlace}}}
+\newcommand{\bookref}[1]{\hyperref[ref:#1]{[#1]}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\res}[1]{\overline{#1}}
+\newcommand{\Null}{\operatorname{null}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\nuevaparte}[2]{\clearpage\partitle{#1}{#2}}
+\raggedbottom
+\newcommand{\bb}{\beta}
+\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\off}{\mathrel{\le_{\rm off}}}
+\newcommand{\rr}{R(K_{2,n},K_{2,n})}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Resultados}{start}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright\papertitle\par}
+\vspace{4pt}
+{\sffamily\large Juan Luis Linares Oyarzún}\hfill{\sffamily\small\color{graytext}29 de diciembre de 2026}\par
+{\sffamily\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}\quad\textcolor{graytext}{Prepublicación en español}}\par
+
+\lead{Resumen}Estudiamos una simetría que permite describir una coloración de \(4k\) vértices mediante tres sucesiones de longitud \(2k-1\) y los colores de las aristas incidentes en los dos puntos fijos. Cuando \(k>1\) es impar, demostramos que ninguna coloración con esa simetría evita un \(K_{2,k+1}\) monocromático. La prueba recupera una sucesión de signos a partir de su cuadrado de convolución y de su suma. Funciona también cuando el orden del grupo tiene varios divisores primos.
+
+\subt{La acción del grupo}
+Sea \(G\) un grupo abeliano finito, escrito aditivamente, de orden \(q=2k-1\). Los vértices son dos copias de \(G\) y dos puntos adicionales. Cada \(u\in G\) actúa simultáneamente en las dos copias.
+\[
+ L_x\mapsto L_{x+u},\qquad R_x\mapsto R_{x+u},\qquad
+ P_0\mapsto P_0,\quad P_1\mapsto P_1 .
+\]
+Suponemos que la acción conserva los colores de las aristas. Elegir un origen en cada órbita regular de una misma acción da exactamente esta notación.
+
+\begin{claim}{Teorema principal}
+Sean \(k>1\) impar y \(G\) como arriba. En toda coloración invariante de las aristas de \(K_{4k}\) con dos colores, hay dos vértices distintos y un color en el que tienen al menos \(k+1\) vecinos comunes.
+\end{claim}
+
+\lead{Ejemplo}Para \(k=11\) hay \(44\) vértices. Dos ciclos simultáneos de longitud \(21\) y dos puntos fijos ya fuerzan un \(K_{2,12}\) monocromático. La conclusión restringe las simetrías que puede tener un contraejemplo. El valor del número de Ramsey sin esa restricción queda fuera del resultado.
+
+{\small\lead{Autoría y prioridad}Nuestro equipo dedujo los teoremas que presentamos en esta nota. Al 29 de diciembre de 2026, no hemos podido constatar si otros autores ya los habían publicado. No reivindicamos prioridad.\par}
+{\sffamily\footnotesize\href{https://doi.org/10.5281/zenodo.25771658}{DOI 10.5281/zenodo.25771658}\par}
+
+\nuevaparte{1}{De las aristas a los productos de filas}
+Representemos los colores por \(1,-1\). Supongamos que cada par de vértices distintos tiene a lo sumo \(k\) vecinos comunes en cada color. Las aristas de un punto fijo a cada órbita tienen color constante. En cada órbita, los colores hacia \(P_0,P_1\) deben ser opuestos. Si coincidieran, los fijos tendrían \(q>k\) vecinos comunes en ese color.
+
+\subt{Cómo completar la diagonal}
+En la matriz simétrica de colores, la suma fuera de la diagonal de la fila \(i\) es un entero impar \(s_i\). Pongamos \(\delta_i=-\operatorname{sgn}(s_i)\) en la diagonal y llamemos \(M\) a la matriz resultante. Esta elección conserva la acción. Escribimos
+\[
+ r_i=\sum_z M_{iz}=s_i+\delta_i,\quad
+ D_{ij}=\sum_z M_{iz}M_{jz},\quad -\delta_i r_i=|r_i|.
+\]
+Como \(|s_i|\ge1\), \(r_i\) tiene el signo de \(s_i\) o es cero. Esto justifica la última igualdad. Para \(i\ne j\) y \(c=\pm1\), sea \(N_c(i,j)\) el número de índices \(z\) con \(M_{iz}=M_{jz}=c\), incluidos de momento los extremos. Al sumar \((1+cM_{iz})(1+cM_{jz})\) obtenemos
+\[
+ 4N_c(i,j)=4k+c(r_i+r_j)+D_{ij}.
+\]
+\subt{Dos maneras de excluir los extremos}
+\lead{Dentro de una órbita}Tenemos \(r_i=r_j\) y \(\delta_i=\delta_j\). Tomando \(c=-\delta_i\), cada extremo queda excluido por su entrada diagonal, distinta de \(c\). Por tanto \(N_c(i,j)\le k\), de donde
+\begin{equation} D_{ij}+2|r_i|\le 0. \label{within}\end{equation}
+\lead{Entre órbitas}Con \(c=-M_{ij}\), la arista entre los extremos excluye a ambos del recuento. Cuando hayamos probado que ambas sumas de fila son cero, se seguirá que
+\begin{equation} D_{ij}\le 0. \label{cross}\end{equation}
+
+\nuevaparte{2}{La igualdad forzada en cada órbita}
+Por invariancia existen funciones \(a,b,d:G\to\{\pm1\}\) tales que
+\[
+ M_{L_x L_y}=a(y-x),\quad M_{L_x R_y}=b(y-x),\quad M_{R_x R_y}=d(y-x).
+\]
+La simetría hace pares a \(a,d\). En el bloque inverso aparece \(\widetilde b(t)=b(-t)\). Escribimos \(S_f=\sum_x f(x)\) y definimos
+\[
+ C_f(t)=\sum_x f(x)f(x-t),\qquad (f*g)(t)=\sum_x f(x)g(t-x).
+\]
+Por cambio de variable, \(C_{\widetilde b}=C_b\), \(\sum_t C_f(t)=S_f^2\) y \(\sum_t(f*g)(t)=S_fS_g\). Para una sucesión de signos, \(C_f(0)=q\).
+
+\subt{Una suma de términos no positivos}
+En las filas de \(L\), los fijos se cancelan en la suma \(r=S_a+S_b\). Aportan \(2\) al producto de dos filas de la misma órbita. Al aplicar \eqref{within} a \(L_0,L_t\), para \(t\ne0\), queda
+\[
+ C_a(t)+C_b(t)+2+2|r|\le0.
+\]
+Sumamos sobre los \(q-1\) desplazamientos no nulos y descontamos las dos autocorrelaciones en cero.
+\[
+ S_a^2+S_b^2-2+2(q-1)|r|\le0.
+\]
+Ambas sumas son impares. Sus cuadrados valen al menos uno y \(q>1\). Luego \(r=0\), ambos cuadrados valen uno y cada desigualdad sumada es igualdad. Repitiendo con \(d,\widetilde b\) resulta
+\begin{equation}
+ S_a=S_d=-S_b\in\{\pm1\},\qquad C_a=C_d . \label{rigid}
+\end{equation}
+En efecto, para \(t\ne0\), \(C_a(t)+C_b(t)=C_d(t)+C_b(t)=-2\). En cero las dos autocorrelaciones que comparamos valen \(q\).
+
+\nuevaparte{3}{Recuperación por paridad y contradicción}
+\begin{claim}{Teorema de recuperación}
+En un grupo abeliano finito de orden impar, dos funciones de signos con la misma suma y el mismo cuadrado de convolución coinciden.
+\end{claim}
+
+\lead{Prueba}Sean \(a,d\) dos funciones como en el enunciado. Para \(p_f=(1-f)/2\), indicador de los signos negativos, tenemos
+\[
+ 4(p_f*p_f)(t)=q-2S_f+(f*f)(t).
+\]
+Por tanto, \(p_a*p_a=p_d*p_d\). En \(t=2x\) la involución \(y\mapsto2x-y\) empareja términos iguales. Su único punto fijo es \(x\), pues la duplicación en \(G\) es biyectiva al ser \(q\) impar. En consecuencia
+\[
+ (p_f*p_f)(2x)\equiv p_f(x)^2=p_f(x)\pmod 2.
+\]
+Los indicadores toman valores en \(\{0,1\}\). Se sigue que \(p_a=p_d\) y \(a=d\).\done
+
+En la coloración, \(a,d\) son pares. Por ello \(a*a=C_a\) y \(d*d=C_d\). Por \eqref{rigid}, las sumas y los cuadrados coinciden. El teorema de recuperación da \(a=d\).
+
+\subt{El producto entre las dos órbitas}
+Sea \(E\) la contribución de los fijos al producto de las filas \(L_0,R_t\). Es la suma de dos signos y por tanto \(E\ge-2\). Las sumas de fila son nulas. Por \eqref{cross}, la paridad de \(d\) y la conmutatividad de la convolución,
+\[
+ 0\ge D_{L_0R_t}=(a*b)(t)+(b*d)(t)+E=2(a*b)(t)+E.
+\]
+Así, \(c(t)=(a*b)(t)\le1\). Cada sumando del miembro izquierdo de la siguiente identidad es múltiplo de cuatro.
+\[
+ \sum_x(1+a(x))(1+b(t-x))=q+S_a+S_b+c(t)=q+c(t).
+\]
+Aquí usamos que \(k\) es impar. Se tiene \(q\equiv1\pmod4\), así que \(c(t)\equiv-1\pmod4\) y \(c(t)\le-1\). Pero \(\sum_t c(t)=S_a S_b=-1\), mientras que la cota término a término da a lo sumo \(-q<-1\).\done
+
+\nuevaparte{4}{Los límites de la afirmación}
+\lead{\(q=1,\ k=1\)}El grupo trivial conserva cualquier coloración. Un triángulo rojo y las tres aristas azules desde el cuarto vértice evitan el ciclo monocromático de longitud cuatro, es decir, \(K_{2,2}\). Este caso explica por qué se exige \(k>1\).
+
+\lead{\(q=3,\ k=2\)}Tomemos \(G=\Z/3\Z\). Formemos dos cliques rojos, cada uno con una órbita y un fijo. Añadamos en rojo las aristas \(L_xR_x\) y \(P_0P_1\). Las demás aristas son azules. La traslación simultánea conserva los colores.
+\begin{center}
+\begin{tikzpicture}[x=1.85cm,y=1.35cm,every node/.style={font=\small}]
+\foreach \i in {0,1,2,3}{
+  \draw[brick,thick] (\i,0)--(\i,1.18);
+  \foreach \j in {0,1,2,3}{
+    \ifnum\i=\j\else\draw[sea!62,thin,densely dashed] (\i,0)--(\j,1.18);\fi
+  }
+}
+\foreach \i in {0,1,2,3}{
+ \fill[ink] (\i,0) circle(2.3pt) (\i,1.18) circle(2.3pt);
+}
+\foreach \i in {0,1,2}{\node[above] at (\i,1.18) {\(L_{\i}\)};\node[below] at (\i,0) {\(R_{\i}\)};}
+\node[above] at (3,1.18) {\(P_0\)};\node[below] at (3,0) {\(P_1\)};
+\end{tikzpicture}\par
+{\small\color{graytext}Solo se muestran las aristas entre los cliques. Las discontinuas son azules.}
+\end{center}
+Dos vértices del mismo clique tienen dos vecinos comunes rojos y dos azules. Si pertenecen a cliques distintos, no comparten vecinos azules y tienen a lo sumo dos vecinos comunes rojos, los posibles compañeros del emparejamiento. Así se evita \(K_{2,3}\).
+
+\subt{Comprobación formal}
+En \texttt{DosFijos.lean}, \texttt{TwoFixed.odd\_k} usa solo signos fuera de la diagonal, simetría e invariancia, además de las hipótesis sobre \(G,k\). En \texttt{Limites.lean}, el núcleo decide los dos ejemplos. El guion \texttt{verificar.sh} recompila ocho módulos con Lean 4.29.1 y los revisa con \texttt{leanchecker}. La comprobación de axiomas abarca 17 declaraciones.
+
+\nuevaparte{5}{Antecedentes y alcance}
+\small
+La identidad \(C_a+C_b=-2\) fuera de cero corresponde, tras normalizar los signos de las sumas, a una pareja de Legendre \bookref{1}. Esta estructura también aparece en números de Ramsey de libros \bookref{2}, donde importa el color de la arista común de los triángulos. Aquí ese color es libre. La recuperación por paridad es una aplicación elemental del cuadrado en característica dos. Averkov \bookref{3} estudia la reconstrucción en un espacio euclídeo.
+
+Nuestro argumento deduce la obstrucción directamente de la coloración. El trabajo anterior \bookref{4} estudia cuatro puntos fijos. El panorama clásico de \(K_{2,n}\) se resume en \bookref{5}. La revisión de prioridad sigue abierta, en particular respecto a la tesis de Lortz y al trabajo de 2002 \bookref{6}, cuyos textos completos no pudimos cotejar.
+
+\subt{Referencias}
+\begingroup\setlength{\parskip}{4pt}
+\bref{1}{D.~\v{Z}. \DJ okovi\'c, I.~S. Kotsireas, \emph{Algorithms for difference families in finite abelian groups}, sección 9.3 (2018).}{https://arxiv.org/abs/1801.07627}
+\bref{2}{S. Chung, W.~J. Wesley, \emph{Constructions for Nearly Diagonal Book Ramsey Numbers} (2026).}{https://arxiv.org/abs/2610.36522}
+\bref{3}{G. Averkov, \emph{Detecting and reconstructing centrally symmetric sets from the autocorrelation: Two discrete cases}, Appl. Math. Lett. 22 (2009), 1476--1478.}{https://doi.org/10.1016/j.aml.2009.02.003}
+\bref{4}{J.~L. Linares O., \emph{Teoremas y valores exactos para números de Ramsey de libros y de \(K_{2,n}\)}, K7 (2026).}{https://doi.org/10.5281/zenodo.25760483}
+\bref{5}{I. D'Ambrosio, T. Vergeres, \emph{Five Exact Ramsey Numbers for Pairs of Complete Bipartite Graphs}, Hexagon 2612.04604v1, sección 2 (2026).}{https://hexagonmath.org/pdf/2612.04604v1}
+\bref{6}{R. Lortz, \href{https://d-nb.info/959597964}{\emph{Über Ramseyzahlen vollständiger bipartiter Graphen}} (1999). R. Lortz, I. Mengersen, \emph{On the Ramsey numbers \(r(K_{2,n-1},K_{2,n})\) and \(r(K_{2,n},K_{2,n})\)}, Util. Math. 61 (2002), 87--95.}{https://combinatorialpress.com/um/vol61/}
+\par\endgroup
+
+\lead{Contribuciones}Juan Luis Linares Oyarzún dirige la investigación. Claude estudió el caso primo y revisó el argumento. GPT trató las potencias de primo. Codex desarrolló la prueba por paridad, el paso desde la coloración, la formalización y las dos ediciones.
+
+{\sffamily\footnotesize\color{graytext}Texto \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad / \quad Código \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}}
+\end{document}

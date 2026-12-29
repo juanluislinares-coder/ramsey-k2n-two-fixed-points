@@ -1,0 +1,41 @@
+Lean 4.29.1 / Mathlib 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+2026-12-29 / bash verificar.sh
+Directorio temporal omitido. Temporary build path omitted.
+
+Lean (version 4.29.1, arm64-apple-darwin24.6.0, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+Paridad OK
+Saturacion OK
+Colores OK
+Orbita OK
+Enlace OK
+DosFijos OK
+Limites OK
+Indice OK
+'TwoFixed.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.square_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.cross_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.sequence_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.fill_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.same_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.opposite_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.Lane.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.Lane.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.mixed_bound' depends on axioms: [propext, Quot.sound]
+'TwoFixed.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.extend_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.odd_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoFixed.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+8/8 Lean + leanchecker, 17/17 axiom checks.
+
+leanchecker -v
+replaying Paridad
+replaying Saturacion
+replaying Colores
+replaying Orbita
+replaying Enlace
+replaying DosFijos
+replaying Limites
+replaying Indice

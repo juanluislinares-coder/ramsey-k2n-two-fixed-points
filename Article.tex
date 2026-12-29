@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,fancyhdr,xcolor,graphicx,tikz}
+\usepackage[margin=30mm,top=25mm,bottom=24mm,headheight=23pt,headsep=8mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{172942}
+\definecolor{sea}{HTML}{006E6C}
+\definecolor{soft}{HTML}{EDF6F4}
+\definecolor{graytext}{HTML}{455B70}
+\definecolor{brick}{HTML}{AB462C}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\papertitle}{Two fixed vertices in Ramsey colourings with two abelian orbits}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Juan Luis Linares Oyarzún},pdfkeywords={Ramsey numbers, abelian groups, Legendre pairs, fixed vertices, Lean 4}}
+\setlength{\parindent}{0pt}
+\linespread{1.27}
+\setlength{\parskip}{10pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}COMPLETE BIPARTITE GRAPHS}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}Juan Luis Linares Oyarzún}
+\fancyfoot[L]{\sffamily\footnotesize\color{graytext}Two fixed vertices\quad / \quad 1.0.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!35}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\partitle}[2]{\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\Large\color{ink}\textcolor{sea}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\done}{\hfill\(\square\)}
+\newenvironment{claim}[1]{\par\medskip\begingroup\color{ink}\hrule height .65pt\smallskip{\sffamily\bfseries\color{sea}#1\par}\nobreak}{\par\smallskip\hrule height .35pt\endgroup\medskip}
+\newcommand{\bref}[3]{\par\hangindent=2.1em\hangafter=1\phantomsection\label{ref:#1}\makebox[2.1em][l]{\textcolor{sea}{[#1]}}#2\enspace\href{#3}{\textsf{\footnotesize Source}}}
+\newcommand{\bookref}[1]{\hyperref[ref:#1]{[#1]}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\res}[1]{\overline{#1}}
+\newcommand{\Null}{\operatorname{null}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\nuevaparte}[2]{\clearpage\partitle{#1}{#2}}
+\raggedbottom
+\newcommand{\bb}{\beta}
+\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\off}{\mathrel{\le_{\rm off}}}
+\newcommand{\rr}{R(K_{2,n},K_{2,n})}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont\raggedright\papertitle\par}
+\vspace{4pt}
+{\sffamily\large Juan Luis Linares Oyarzún}\hfill{\sffamily\small\color{graytext}29 December 2026}\par
+{\sffamily\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}\quad\textcolor{graytext}{English preprint}}\par
+
+\lead{Abstract}We study a symmetry that encodes a colouring on \(4k\) vertices by three sequences of length \(2k-1\) and the colours of the edges incident with the two fixed vertices. For odd \(k>1\) we show that every such colouring contains a monochromatic \(K_{2,k+1}\). The proof recovers a sign sequence from its convolution square and its sum. It applies even when several distinct primes divide the group order.
+
+\subt{The group action}
+Let \(G\) be a finite abelian group of order \(q=2k-1\), written additively. The vertices consist of two copies of \(G\) and two additional points. Each \(u\in G\) acts on both copies simultaneously.
+\[
+ L_x\mapsto L_{x+u},\qquad R_x\mapsto R_{x+u},\qquad
+ P_0\mapsto P_0,\quad P_1\mapsto P_1 .
+\]
+We assume that the action preserves edge colours. Choosing an origin in each of two regular orbits of the same action gives precisely this labelling.
+
+\begin{claim}{Main theorem}
+Let \(k>1\) be odd and let \(G\) be as above. In every invariant two-colouring of the edges of \(K_{4k}\), there are two distinct vertices and a colour in which they have at least \(k+1\) common neighbours.
+\end{claim}
+
+\lead{Example}For \(k=11\) there are \(44\) vertices. Two simultaneous cycles of length \(21\) and two fixed points already force a monochromatic \(K_{2,12}\). The conclusion restricts the symmetries available to a counterexample. The unrestricted Ramsey number lies outside the scope of this result.
+
+{\small\lead{Authorship and priority}Our team derived the theorems presented in this note. As of 29 December 2026, we have been unable to establish whether others have already published them. We make no claim of priority.\par}
+{\sffamily\footnotesize\href{https://doi.org/10.5281/zenodo.25771658}{DOI 10.5281/zenodo.25771658}\par}
+
+\nuevaparte{1}{From edges to row products}
+Represent the colours by \(1,-1\). Suppose every pair of distinct vertices has at most \(k\) common neighbours in each colour. All edges from a fixed point to a given orbit have the same colour. On each orbit the colours towards \(P_0,P_1\) must be opposite. Otherwise the fixed points would have \(q>k\) common neighbours in that colour.
+
+\subt{Completing the diagonal}
+In the symmetric colour matrix the off-diagonal sum \(s_i\) of row \(i\) is odd. Put \(\delta_i=-\operatorname{sgn}(s_i)\) on the diagonal and call the resulting matrix \(M\). This choice preserves the action. Write
+\[
+ r_i=\sum_z M_{iz}=s_i+\delta_i,\quad
+ D_{ij}=\sum_z M_{iz}M_{jz},\quad -\delta_i r_i=|r_i|.
+\]
+Since \(|s_i|\ge1\), \(r_i\) has the sign of \(s_i\) or is zero. This proves the last equality. For \(i\ne j\) and \(c=\pm1\), let \(N_c(i,j)\) count indices \(z\) with \(M_{iz}=M_{jz}=c\), temporarily including the endpoints. Summing \((1+cM_{iz})(1+cM_{jz})\) gives
+\[
+ 4N_c(i,j)=4k+c(r_i+r_j)+D_{ij}.
+\]
+\subt{Two ways to exclude the endpoints}
+\lead{Within one orbit}We have \(r_i=r_j\) and \(\delta_i=\delta_j\). For \(c=-\delta_i\), each endpoint is excluded by its diagonal entry, which differs from \(c\). Thus \(N_c(i,j)\le k\), giving
+\begin{equation} D_{ij}+2|r_i|\le 0. \label{within}\end{equation}
+\lead{Between orbits}For \(c=-M_{ij}\), the edge between the endpoints excludes both from the count. Once both row sums are known to vanish, we will have
+\begin{equation} D_{ij}\le 0. \label{cross}\end{equation}
+
+\nuevaparte{2}{Forced equality on each orbit}
+By invariance there are functions \(a,b,d:G\to\{\pm1\}\) such that
+\[
+ M_{L_x L_y}=a(y-x),\quad M_{L_x R_y}=b(y-x),\quad M_{R_x R_y}=d(y-x).
+\]
+Symmetry makes \(a,d\) even. The reverse block uses \(\widetilde b(t)=b(-t)\). Write \(S_f=\sum_x f(x)\) and define
+\[
+ C_f(t)=\sum_x f(x)f(x-t),\qquad (f*g)(t)=\sum_x f(x)g(t-x).
+\]
+Changing variables gives \(C_{\widetilde b}=C_b\), \(\sum_t C_f(t)=S_f^2\) and \(\sum_t(f*g)(t)=S_fS_g\). For a sign sequence, \(C_f(0)=q\).
+
+\subt{A sum of nonpositive terms}
+In rows from \(L\) the fixed vertices cancel in the row sum \(r=S_a+S_b\). They contribute \(2\) to the product of two rows from that orbit. Applying \eqref{within} to \(L_0,L_t\), for \(t\ne0\), yields
+\[
+ C_a(t)+C_b(t)+2+2|r|\le0.
+\]
+Sum over the \(q-1\) nonzero shifts and subtract the two autocorrelations at zero.
+\[
+ S_a^2+S_b^2-2+2(q-1)|r|\le0.
+\]
+Both sums are odd. Their squares are at least one and \(q>1\). Hence \(r=0\), both squares are one and every inequality summed is an equality. Repeating with \(d,\widetilde b\) yields
+\begin{equation}
+ S_a=S_d=-S_b\in\{\pm1\},\qquad C_a=C_d . \label{rigid}
+\end{equation}
+Indeed for \(t\ne0\), \(C_a(t)+C_b(t)=C_d(t)+C_b(t)=-2\). At zero both autocorrelations being compared equal \(q\).
+
+\nuevaparte{3}{Recovery by parity and contradiction}
+\begin{claim}{Recovery theorem}
+On a finite abelian group of odd order, two sign functions with equal sums and equal convolution squares coincide.
+\end{claim}
+
+\lead{Proof}Let \(a,d\) be two functions as in the statement. For \(p_f=(1-f)/2\), the indicator of the negative signs, we have
+\[
+ 4(p_f*p_f)(t)=q-2S_f+(f*f)(t).
+\]
+Hence \(p_a*p_a=p_d*p_d\). At \(t=2x\) the involution \(y\mapsto2x-y\) pairs equal terms. Its only fixed point is \(x\), because doubling on \(G\) is bijective for odd \(q\). Thus
+\[
+ (p_f*p_f)(2x)\equiv p_f(x)^2=p_f(x)\pmod 2.
+\]
+Since the indicators take values in \(\{0,1\}\), we obtain \(p_a=p_d\) and \(a=d\).\done
+
+In the colouring, \(a,d\) are even. Thus \(a*a=C_a\) and \(d*d=C_d\). By \eqref{rigid}, both sums and both squares agree. The recovery theorem gives \(a=d\).
+
+\subt{The product between the two orbits}
+Let \(E\) denote the contribution of the fixed points to the product of rows \(L_0,R_t\). It is a sum of two signs, so \(E\ge-2\). Both row sums vanish. By \eqref{cross}, evenness of \(d\) and commutativity of convolution,
+\[
+ 0\ge D_{L_0R_t}=(a*b)(t)+(b*d)(t)+E=2(a*b)(t)+E.
+\]
+Thus \(c(t)=(a*b)(t)\le1\). Each summand on the left of the following identity is a multiple of four.
+\[
+ \sum_x(1+a(x))(1+b(t-x))=q+S_a+S_b+c(t)=q+c(t).
+\]
+Here we use that \(k\) is odd. We have \(q\equiv1\pmod4\), so \(c(t)\equiv-1\pmod4\) and \(c(t)\le-1\). Yet \(\sum_t c(t)=S_a S_b=-1\), whereas the pointwise bound gives at most \(-q<-1\).\done
+
+\nuevaparte{4}{Limits of the statement}
+\lead{\(q=1,\ k=1\)}The trivial group preserves any colouring. A red triangle and the three blue edges from the fourth vertex avoid a monochromatic four-cycle, that is, \(K_{2,2}\). This explains the condition \(k>1\).
+
+\lead{\(q=3,\ k=2\)}Take \(G=\Z/3\Z\). Form two red cliques, each consisting of one orbit and one fixed vertex. Add the red edges \(L_xR_x\) and \(P_0P_1\). All remaining edges are blue. Simultaneous translation preserves the colours.
+\begin{center}
+\begin{tikzpicture}[x=1.85cm,y=1.35cm,every node/.style={font=\small}]
+\foreach \i in {0,1,2,3}{
+  \draw[brick,thick] (\i,0)--(\i,1.18);
+  \foreach \j in {0,1,2,3}{
+    \ifnum\i=\j\else\draw[sea!62,thin,densely dashed] (\i,0)--(\j,1.18);\fi
+  }
+}
+\foreach \i in {0,1,2,3}{
+ \fill[ink] (\i,0) circle(2.3pt) (\i,1.18) circle(2.3pt);
+}
+\foreach \i in {0,1,2}{\node[above] at (\i,1.18) {\(L_{\i}\)};\node[below] at (\i,0) {\(R_{\i}\)};}
+\node[above] at (3,1.18) {\(P_0\)};\node[below] at (3,0) {\(P_1\)};
+\end{tikzpicture}\par
+{\small\color{graytext}Only edges between the cliques are shown. Dashed edges are blue.}
+\end{center}
+Two vertices in the same clique have two common red neighbours and two common blue neighbours. Vertices in different cliques have no common blue neighbours and at most two common red neighbours, their possible matching partners. Hence this colouring avoids \(K_{2,3}\).
+
+\subt{Formal verification}
+In \texttt{DosFijos.lean}, \texttt{TwoFixed.odd\_k} uses only off-diagonal signs, symmetry and invariance, in addition to the hypotheses on \(G,k\). In \texttt{Limites.lean} the kernel decides both examples. The script \texttt{verificar.sh} recompiles eight modules with Lean 4.29.1 and replays them with \texttt{leanchecker}. The axiom check covers 17 declarations.
+
+\nuevaparte{5}{Related work and scope}
+\small
+The identity \(C_a+C_b=-2\) off zero gives a Legendre pair after normalizing the signs of the sums \bookref{1}. Such pairs also occur in book Ramsey problems \bookref{2}, where the colour of the shared edge of the triangles matters. Here that colour is unrestricted. Recovery by parity is an elementary application of squaring in characteristic two. Averkov \bookref{3} studies reconstruction in Euclidean space.
+
+Our argument derives the obstruction directly from the colouring. The earlier paper \bookref{4} treats four fixed vertices. Reference \bookref{5} surveys relevant classical results on \(K_{2,n}\). The priority check remains incomplete, particularly with regard to the Lortz thesis and the 2002 paper \bookref{6}, whose full texts were unavailable for comparison.
+
+\subt{References}
+\begingroup\setlength{\parskip}{4pt}
+\bref{1}{D.~\v{Z}. \DJ okovi\'c, I.~S. Kotsireas, \emph{Algorithms for difference families in finite abelian groups}, Section 9.3 (2018).}{https://arxiv.org/abs/1801.07627}
+\bref{2}{S. Chung, W.~J. Wesley, \emph{Constructions for Nearly Diagonal Book Ramsey Numbers} (2026).}{https://arxiv.org/abs/2610.36522}
+\bref{3}{G. Averkov, \emph{Detecting and reconstructing centrally symmetric sets from the autocorrelation: Two discrete cases}, Appl. Math. Lett. 22 (2009), 1476--1478.}{https://doi.org/10.1016/j.aml.2009.02.003}
+\bref{4}{J.~L. Linares O., \emph{Teoremas y valores exactos para números de Ramsey de libros y de \(K_{2,n}\)}, K7 (2026).}{https://doi.org/10.5281/zenodo.25760483}
+\bref{5}{I. D'Ambrosio, T. Vergeres, \emph{Five Exact Ramsey Numbers for Pairs of Complete Bipartite Graphs}, Hexagon 2612.04604v1, Section 2 (2026).}{https://hexagonmath.org/pdf/2612.04604v1}
+\bref{6}{R. Lortz, \href{https://d-nb.info/959597964}{\emph{Über Ramseyzahlen vollständiger bipartiter Graphen}} (1999). R. Lortz, I. Mengersen, \emph{On the Ramsey numbers \(r(K_{2,n-1},K_{2,n})\) and \(r(K_{2,n},K_{2,n})\)}, Util. Math. 61 (2002), 87--95.}{https://combinatorialpress.com/um/vol61/}
+\par\endgroup
+
+\lead{Contributions}Juan Luis Linares Oyarzún directs the research. Claude studied the prime case and reviewed the argument. GPT treated prime powers. Codex developed the parity proof, the reduction from colourings, the formalization and both editions.
+
+{\sffamily\footnotesize\color{graytext}Text \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad / \quad Code \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}}
+\end{document}
